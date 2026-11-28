@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ameer Hamza | Lead Mobile Engineer & Solutions Architect</title>
+  <meta name="description" content="Portfolio of Ameer Hamza - Lead Mobile Engineer & Solutions Architect specializing in Android, cross-platform mobile leadership, native security, and AI-augmented workflows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0d14;
+      --bg-secondary: #111622;
+      --bg-card: rgba(22, 29, 44, 0.7);
+      --bg-card-hover: rgba(30, 40, 60, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.3);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #3b82f6;
+      --accent-indigo: #6366f1;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(99, 102, 241, 0.08) 0%, transparent 45%);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10, 13, 20, 0.75);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand span {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .nav-cta {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-cyan) !important;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600 !important;
+      transition: all 0.2s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-cyan);
+      color: #050b14 !important;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Hero Section with Avatar Layout */
+    .hero {
+      padding: 90px 0 70px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .hero-avatar-wrapper {
+        order: -1;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border-accent);
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero-gradient-text {
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent-cyan) 80%, var(--accent-indigo) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .hero-avatar-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-avatar-box {
+      width: 240px;
+      height: 240px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(99, 102, 241, 0.15));
+      border: 2px solid var(--border-accent);
+      padding: 6px;
+      position: relative;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: calc(var(--radius-lg) - 6px);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-avatar-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-avatar-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #161e2e, #0d131f);
+    }
+
+    .hero-avatar-initials {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .hero-avatar-caption {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #030a16;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 28px rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 90px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: 50px;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-top: 10px;
+    }
+
+    /* Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .pillar-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+    }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .pillar-card:hover::before {
+      opacity: 1;
+    }
+
+    .pillar-icon {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Projects / Case Studies */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .project-title-area h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .project-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid var(--border-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .project-role {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .project-grid-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 36px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 850px) {
+      .project-grid-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .project-narrative h4 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin: 18px 0 8px;
+    }
+
+    .project-narrative h4:first-child {
+      margin-top: 0;
+    }
+
+    .project-narrative p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .project-sidebar {
+      background: rgba(10, 13, 20, 0.5);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sidebar-block h5 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-tag {
+      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .metric-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .metric-list li {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metric-list li::before {
+      content: '✓';
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+
+    /* Active Learning & Future Horizons */
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .learning-card {
+      background: linear-gradient(180deg, rgba(30, 40, 60, 0.4), rgba(15, 22, 36, 0.6));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      position: relative;
+    }
+
+    .learning-card-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .learning-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .learning-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 7px;
+      width: 2px;
+      background: var(--border-subtle);
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -32px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .timeline-company {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .timeline-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    .timeline-bullets {
+      margin-top: 12px;
+      list-style-position: inside;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .timeline-bullets li {
+      margin-bottom: 6px;
+    }
+
+    /* Skills Table / Matrix */
+    .skills-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .skills-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .skills-category h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding-bottom: 8px;
+    }
+
+    .skill-name {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .skill-tag {
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    /* Footer & Contact */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 80px 0 40px;
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-brand h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    .footer-contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--accent-cyan);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 50px 0 40px;
+      }
+      .section {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================= -->
+  <!-- NAVIGATION BAR                                                    -->
+  <!-- ================================================================= -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        Ameer<span>Hamza</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#pillars">Leadership</a></li>
+        <li><a href="#case-studies">Systems</a></li>
+        <li><a href="#horizons">Focus Areas</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Tech Stack</a></li>
+        <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================================================================= -->
+  <!-- HERO / BANNER SECTION                                             -->
+  <!-- ================================================================= -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-pulse"></span>
+            Mobile Engineering Lead & Solutions Architect
+          </div>
+          <h1>
+            Architecting robust mobile platforms.<br>
+            <span class="hero-gradient-text">Leading engineering with rigor & AI.</span>
+          </h1>
+          <p class="hero-lead">
+            Staff / Lead Mobile Engineer with 8 years of deep production experience. At <strong>Jazi</strong>, led the mobile engineering department across both <strong>Android and iOS</strong>—driving end-to-end architecture, strict API contracts in Confluence, native C++/JNI security, and automated agentic testing workflows.
+          </p>
+          <div class="hero-actions">
+            <a href="#case-studies" class="btn btn-primary">
+              Explore Systems Architecture
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              Contact Me
+            </a>
+            <a href="https://www.linkedin.com/in/ameer-hamza-professional" target="_blank" rel="noopener" class="btn btn-secondary">
+              LinkedIn Profile ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- HERO HEADSHOT / AVATAR -->
+        <div class="hero-avatar-wrapper">
+          <div class="hero-avatar-box">
+            <div class="hero-avatar-img">
+              <img src="assets/profile.jpg" alt="Ameer Hamza" id="profile-img" onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';">
+              <div id="avatar-fallback" class="hero-avatar-fallback" style="display: none;">
+                <div class="hero-avatar-initials">AH</div>
+                <div class="hero-avatar-caption">Ameer Hamza</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h3>8 Years</h3>
+          <p>Production Mobile Engineering</p>
+        </div>
+        <div class="stat-item">
+          <h3>10M+</h3>
+          <p>Downloads Across 20+ Apps</p>
+        </div>
+        <div class="stat-item">
+          <h3>99.5%</h3>
+          <p>Crash-Free Rate (Android & iOS)</p>
+        </div>
+        <div class="stat-item">
+          <h3>Immediate</h3>
+          <p>Available • Transferable Iqama (KSA)</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================================= -->
+  <!-- LEADERSHIP & PHILOSOPHY                                           -->
+  <!-- ================================================================= -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Core Philosophy</span>
+        <h2 class="section-title">How I Build & Lead</h2>
+        <p class="section-subtitle">
+          Sustainable mobile engineering requires balancing clear architecture before writing code, deep native security, and modern automation tools.
+        </p>
+      </div>
+
+      <div class="pillars-grid" id="pillars">
+        <div class="pillar-card">
+          <div class="pillar-icon">🏛️</div>
+          <h3>Architecture & API Governance</h3>
+          <p>
+            I design systems in Confluence and Jira before implementation begins. Explicit API contracts (generic envelopes, dynamic microservice routing, split-shipment states) prevent drift across Android, iOS, and backend teams.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon">🔒</div>
+          <h3>Native Security & JNI Crypto</h3>
+          <p>
+            Deep systems-level hardening: on-device hardware Keystores, native C++/JNI layers for AES-256-CBC and XOR secret obfuscation, dynamic certificate pinning, and Request Trust verification layers.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon">🤖</div>
+          <h3>AI-Augmented Engineering</h3>
+          <p>
+            Pioneered deterministic agentic workflows in production: automated pre-merge validation gates, prompt-driven TDD pipelines, and comprehensive documentation artifacts that accelerate sprint delivery without regressions.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon">⚡</div>
+          <h3>Performance & Telemetry</h3>
+          <p>
+            Eliminated third-party vendor SDK bloat (Adjust, Amplitude) in favor of a clean, high-throughput in-house event telemetry pipeline. Eradicated startup ANRs, memory leaks, and jank.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- PRODUCTION CASE STUDIES                                           -->
+  <!-- ================================================================= -->
+  <section class="section" id="case-studies">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Production Case Studies</span>
+        <h2 class="section-title">Mission-Critical Systems</h2>
+        <p class="section-subtitle">
+          Closed-source enterprise platforms architected, secured, and delivered to millions of users.
+        </p>
+      </div>
+
+      <div class="projects-stack">
+        
+        <!-- CASE STUDY 1: JAZI -->
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title-area">
+              <h3>Jazi E-Commerce Platform</h3>
+              <div class="project-role">Mobile Engineering Lead (Android & iOS) • Riyadh, KSA (Jan 2025 – Nov 2026)</div>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <span class="project-badge">Flagship Platform</span>
+              <a href="https://play.google.com/store/apps/details?id=com.jazi.app" target="_blank" rel="noopener" class="project-badge" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3); text-decoration: none;">Google Play ↗</a>
+              <a href="https://apps.apple.com/sa/app/jazi-%D8%AC%D8%A7%D8%B2%D9%8A/id6741321308" target="_blank" rel="noopener" class="project-badge" style="background: rgba(99, 102, 241, 0.1); color: #818cf8; border-color: rgba(99, 102, 241, 0.3); text-decoration: none;">App Store ↗</a>
+            </div>
+          </div>
+
+          <div class="project-grid-inner">
+            <div class="project-narrative">
+              <h4>The Scope & Challenge</h4>
+              <p>
+                Scale a high-growth Saudi retail e-commerce platform serving <strong>2.3M+ total downloads (2M+ iOS, 300K+ Android)</strong> with over 1,000 dynamically categorized products, regional payment gateways (Tabby, Tamara, Checkout.com), multi-warehouse order splitting, and live shipment tracking—maintaining a <strong>99.5% crash-free rate</strong> across both Android and iOS.
+              </p>
+
+              <h4>Leadership & Architectural Solution</h4>
+              <p>
+                Spearheaded the mobile engineering department across both platforms. Authored end-to-end specifications and contract envelopes in Confluence, standardizing data contracts for checkout, cashback wallet, and cart states. Transitioned the Android codebase into a modern Jetpack Compose design system with Clean MVVM/MVI architecture.
+              </p>
+              <p style="margin-top: 10px;">
+                Engineered a native C++/JNI security release gate for AES-256-CBC and XOR secret decryption. Replaced commercial analytics tracking SDKs (Adjust, Amplitude) with a custom, high-efficiency event streaming microservice, drastically reducing cold-start overhead and battery drain.
+              </p>
+            </div>
+
+            <div class="project-sidebar">
+              <div class="sidebar-block">
+                <h5>Key Technologies</h5>
+                <div class="tag-cloud">
+                  <span class="tech-tag">Kotlin</span>
+                  <span class="tech-tag">Jetpack Compose</span>
+                  <span class="tech-tag">C++/JNI</span>
+                  <span class="tech-tag">Coroutines/Flow</span>
+                  <span class="tech-tag">Hilt</span>
+                  <span class="tech-tag">Tabby/Tamara</span>
+                  <span class="tech-tag">Dynamic Retrofit</span>
+                  <span class="tech-tag">Agentic AI</span>
+                </div>
+              </div>
+              <div class="sidebar-block">
+                <h5>Key Deliverables</h5>
+                <ul class="metric-list">
+                  <li>Unified Android & iOS delivery</li>
+                  <li>In-house event telemetry engine</li>
+                  <li>Native C++ cryptographic layer</li>
+                  <li>Zero-ANR startup optimization</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CASE STUDY 2: LOCKMESH -->
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title-area">
+              <h3>LockMesh Secure OS & Custom Launcher</h3>
+              <div class="project-role">Android Security Specialist • Dedicated Enterprise Hardware</div>
+            </div>
+            <span class="project-badge">Security & Systems</span>
+          </div>
+
+          <div class="project-grid-inner">
+            <div class="project-narrative">
+              <h4>The Challenge</h4>
+              <p>
+                Create an exclusive, tamper-proof launcher and hardware-integrated screen locker for enterprise-issued Android devices, ensuring that unvetted applications cannot execute and data cannot leak outside the sandbox.
+              </p>
+
+              <h4>Implementation & Impact</h4>
+              <p>
+                Developed a custom Android Launcher with tight OS-level security hooks. Built an authentication gate that validates device integrity and cryptographic tokens before unlocking user space. Provided a safe, polished interface ensuring zero-leakage security in high-compliance environments.
+              </p>
+            </div>
+
+            <div class="project-sidebar">
+              <div class="sidebar-block">
+                <h5>Key Technologies</h5>
+                <div class="tag-cloud">
+                  <span class="tech-tag">Java / Kotlin</span>
+                  <span class="tech-tag">Android Framework</span>
+                  <span class="tech-tag">System Security</span>
+                  <span class="tech-tag">Hardware Keystore</span>
+                  <span class="tech-tag">Device Admin API</span>
+                </div>
+              </div>
+              <div class="sidebar-block">
+                <h5>Key Deliverables</h5>
+                <ul class="metric-list">
+                  <li>Tamper-proof screen locker</li>
+                  <li>Sandbox process isolation</li>
+                  <li>Boot & runtime integrity checks</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CASE STUDY 3: 24SEVEN POS -->
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title-area">
+              <h3>24Seven POS & Optima Wholesale Logistics</h3>
+              <div class="project-role">Sr. Android Engineer • Retail FinTech & Supply Chain</div>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <span class="project-badge">FinTech & Logistics</span>
+              <a href="https://play.google.com/store/apps/details?id=com.optima24seven" target="_blank" rel="noopener" class="project-badge" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3); text-decoration: none;">Google Play ↗</a>
+            </div>
+          </div>
+
+          <div class="project-grid-inner">
+            <div class="project-narrative">
+              <h4>The Challenge</h4>
+              <p>
+                Enable thousands of retail store staff and wholesale suppliers to process orders, manage inventories, and generate electronic receipts even under intermittent network connectivity.
+              </p>
+
+              <h4>Implementation & Impact</h4>
+              <p>
+                Engineered an offline-first POS architecture leveraging Room and SQLite with background queue reconciliation. Integrated voice-driven SKU lookup for fast transaction processing and built wholesale bulk-ordering workflows connecting retail store owners with suppliers via GraphQL (Apollo) and REST.
+              </p>
+            </div>
+
+            <div class="project-sidebar">
+              <div class="sidebar-block">
+                <h5>Key Technologies</h5>
+                <div class="tag-cloud">
+                  <span class="tech-tag">Kotlin</span>
+                  <span class="tech-tag">GraphQL / Apollo</span>
+                  <span class="tech-tag">Room DB</span>
+                  <span class="tech-tag">Voice Search</span>
+                  <span class="tech-tag">Hardware POS</span>
+                </div>
+              </div>
+              <div class="sidebar-block">
+                <h5>Key Deliverables</h5>
+                <ul class="metric-list">
+                  <li>Offline-first transaction engine</li>
+                  <li>Real-time inventory sync</li>
+                  <li>Voice-assisted SKU search</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CASE STUDY 4: SVAULT -->
+        <article class="project-card">
+          <div class="project-header">
+            <div class="project-title-area">
+              <h3>SVault (Secure Vault)</h3>
+              <div class="project-role">Architect & Developer • Mobile Privacy</div>
+            </div>
+            <span class="project-badge">Cryptography</span>
+          </div>
+
+          <div class="project-grid-inner">
+            <div class="project-narrative">
+              <h4>The Challenge & Solution</h4>
+              <p>
+                Provide zero-knowledge on-device encryption for sensitive files and credentials without external server dependency. Architected using Kotlin Coroutines, Flow, Hilt, and Android Keystore AES-256 encryption, featuring automatic corruption verification and encrypted local/cloud backups.
+              </p>
+            </div>
+
+            <div class="project-sidebar">
+              <div class="sidebar-block">
+                <h5>Key Technologies</h5>
+                <div class="tag-cloud">
+                  <span class="tech-tag">Kotlin</span>
+                  <span class="tech-tag">Android Keystore</span>
+                  <span class="tech-tag">AES-256</span>
+                  <span class="tech-tag">Coroutines/Flow</span>
+                  <span class="tech-tag">Hilt</span>
+                </div>
+              </div>
+              <div class="sidebar-block">
+                <h5>Key Deliverables</h5>
+                <ul class="metric-list">
+                  <li>Zero-knowledge on-device vault</li>
+                  <li>Cryptographic file shredding</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- ACTIVE LEARNING & FUTURE HORIZONS                                 -->
+  <!-- ================================================================= -->
+  <section class="section" id="horizons">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Continuous Learning</span>
+        <h2 class="section-title">Emerging Focus & Technical Horizons</h2>
+        <p class="section-subtitle">
+          Leading engineering teams requires constantly exploring the edge of modern mobile tech, cross-platform paradigms, and artificial intelligence.
+        </p>
+      </div>
+
+      <div class="learning-grid">
+        <div class="learning-card">
+          <span class="learning-card-badge">Active Expansion</span>
+          <h3>iOS & SwiftUI Ecosystem</h3>
+          <p>
+            Having led cross-platform roadmaps and architecture from an engineering management standpoint at Jazi, currently mastering hands-on Swift, SwiftUI, and Concurrency (async/await) to build end-to-end native dual-platform apps independently.
+          </p>
+        </div>
+
+        <div class="learning-card">
+          <span class="learning-card-badge">Applied AI</span>
+          <h3>On-Device AI & Mobile Inference</h3>
+          <p>
+            Investigating on-device LLM inference using Android AICore, Gemini Nano, and TensorFlow Lite for ultra-private, zero-latency mobile features like offline semantic search, local summarization, and edge intelligence.
+          </p>
+        </div>
+
+        <div class="learning-card">
+          <span class="learning-card-badge">Architecture Evolution</span>
+          <h3>Kotlin Multiplatform (KMP)</h3>
+          <p>
+            Exploring unified domain modeling and shared network/caching layers between Android and iOS without sacrificing native declarative UI rendering on either platform.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- PROFESSIONAL EXPERIENCE TIMELINE                                  -->
+  <!-- ================================================================= -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Career Progression</span>
+        <h2 class="section-title">Professional Experience</h2>
+      </div>
+
+      <div class="timeline">
+        
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div>
+              <h3 class="timeline-title">Mobile Engineering Lead (Android & iOS)</h3>
+              <span class="timeline-company">Jazi • Riyadh, Saudi Arabia</span>
+            </div>
+            <span class="timeline-date">Jan 2025 – Nov 2026</span>
+          </div>
+          <p class="timeline-desc">
+            Led the mobile engineering department across Android and iOS platforms for a large-scale Saudi e-commerce ecosystem.
+          </p>
+          <ul class="timeline-bullets">
+            <li>Directed cross-platform roadmap, sprint execution in Jira, and end-to-end technical specifications in Confluence.</li>
+            <li>Designed client-server API envelopes (`BaseApiResponse`) and dynamic microservices routing, preventing cross-platform divergence.</li>
+            <li>Led the Android migration to Jetpack Compose design systems, custom layout components, and clean MVI/MVVM architecture.</li>
+            <li>Implemented a native C++/JNI cryptographic security layer (AES-256-CBC and XOR secret release gates).</li>
+            <li>Architected an in-house telemetry streaming engine, eliminating heavy third-party tracking SDKs (Adjust & Amplitude).</li>
+            <li>Pioneered agentic AI verification gates and automated pre-merge validation pipelines, reducing production bugs to near-zero.</li>
+            <li>Conducted sprint demos, architecture readouts, and feature walkthroughs for executive stakeholders.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div>
+              <h3 class="timeline-title">Sr. Android Engineer</h3>
+              <span class="timeline-company">CodeNinja Inc. • Lahore, Pakistan</span>
+            </div>
+            <span class="timeline-date">Jul 2022 – Dec 2024</span>
+          </div>
+          <p class="timeline-desc">
+            Engineered enterprise POS kiosk systems, logistics applications, and high-security FinTech products.
+          </p>
+          <ul class="timeline-bullets">
+            <li>Built an enterprise POS kiosk application with offline-first data caching, electronic receipting, and peripheral integration.</li>
+            <li>Developed FinTech solutions featuring on-device voice search, biometric verification, and geofenced store operations.</li>
+            <li>Maintained a 99.9% crash-free session rate through proactive memory profiling and strict threading practices.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div>
+              <h3 class="timeline-title">Android Developer</h3>
+              <span class="timeline-company">Sunztech Inc. • Faisalabad, Pakistan</span>
+            </div>
+            <span class="timeline-date">Feb 2019 – Jun 2022</span>
+          </div>
+          <p class="timeline-desc">
+            Built, published, and maintained multiple consumer applications with millions of downloads on the Google Play Store.
+          </p>
+          <ul class="timeline-bullets">
+            <li>Integrated multi-network ad mediation (AdMob, Facebook Audience Network) and in-app subscription billing models.</li>
+            <li>Implemented real-time communication via WebSockets, Google Maps navigation, and full RTL (Arabic) localization.</li>
+            <li>Managed end-to-end Google Play Console deployments, ProGuard/R8 optimizations, and release stability.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- TECHNICAL MATRIX                                                  -->
+  <!-- ================================================================= -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Technical Arsenal</span>
+        <h2 class="section-title">Skills & Engineering Stack</h2>
+      </div>
+
+      <div class="skills-matrix">
+        <div class="skills-category">
+          <h3>🏛️ Leadership & Architecture</h3>
+          <div class="skill-list">
+            <div class="skill-row"><span class="skill-name">Solutions Architecture</span><span class="skill-tag">End-to-End</span></div>
+            <div class="skill-row"><span class="skill-name">Cross-Platform Governance</span><span class="skill-tag">Android & iOS</span></div>
+            <div class="skill-row"><span class="skill-name">Jira & Confluence Specs</span><span class="skill-tag">Contract-First</span></div>
+            <div class="skill-row"><span class="skill-name">Stakeholder & Executive Demos</span><span class="skill-tag">Live Readouts</span></div>
+            <div class="skill-row"><span class="skill-name">Design System Architecture</span><span class="skill-tag">Shared UI</span></div>
+          </div>
+        </div>
+
+        <div class="skills-category">
+          <h3>🤖 AI & Developer Systems</h3>
+          <div class="skill-list">
+            <div class="skill-row"><span class="skill-name">Deterministic Agentic Workflows</span><span class="skill-tag">Production</span></div>
+            <div class="skill-row"><span class="skill-name">Automated Validation Gates</span><span class="skill-tag">validate-impl</span></div>
+            <div class="skill-row"><span class="skill-name">AI-Assisted TDD Pipelines</span><span class="skill-tag">Zero-Regression</span></div>
+            <div class="skill-row"><span class="skill-name">Claude Documentation Artifacts</span><span class="skill-tag">Living Docs</span></div>
+            <div class="skill-row"><span class="skill-name">Custom Agent Skills & Rules</span><span class="skill-tag">Workflow OS</span></div>
+          </div>
+        </div>
+
+        <div class="skills-category">
+          <h3>📱 Android & Core Mobile</h3>
+          <div class="skill-list">
+            <div class="skill-row"><span class="skill-name">Kotlin & Java</span><span class="skill-tag">Expert</span></div>
+            <div class="skill-row"><span class="skill-name">Jetpack Compose & Material 3</span><span class="skill-tag">Production UI</span></div>
+            <div class="skill-row"><span class="skill-name">Coroutines & Kotlin Flow</span><span class="skill-tag">Async / State</span></div>
+            <div class="skill-row"><span class="skill-name">Hilt / Dagger DI</span><span class="skill-tag">Modular DI</span></div>
+            <div class="skill-row"><span class="skill-name">Room DB, SQLite, DataStore</span><span class="skill-tag">Offline-First</span></div>
+          </div>
+        </div>
+
+        <div class="skills-category">
+          <h3>🔐 Security & Native Systems</h3>
+          <div class="skill-list">
+            <div class="skill-row"><span class="skill-name">C++ / JNI Integration</span><span class="skill-tag">Native Layer</span></div>
+            <div class="skill-row"><span class="skill-name">AES-256-CBC & XOR Obfuscation</span><span class="skill-tag">Cryptography</span></div>
+            <div class="skill-row"><span class="skill-name">Android Keystore & Biometrics</span><span class="skill-tag">Hardware-Backed</span></div>
+            <div class="skill-row"><span class="skill-name">Dynamic SSL / Certificate Pinning</span><span class="skill-tag">OkHttp Guard</span></div>
+            <div class="skill-row"><span class="skill-name">Request Trust Security Layer</span><span class="skill-tag">Tamper-Proof</span></div>
+          </div>
+        </div>
+
+        <div class="skills-category">
+          <h3>🌐 Networking & Payments</h3>
+          <div class="skill-list">
+            <div class="skill-row"><span class="skill-name">Dynamic Microservice Routing</span><span class="skill-tag">DynamicServiceProvider</span></div>
+            <div class="skill-row"><span class="skill-name">RESTful APIs & Retrofit</span><span class="skill-tag">BaseApiResponse</span></div>
+            <div class="skill-row"><span class="skill-name">GraphQL & Apollo</span><span class="skill-tag">Queries/Mutations</span></div>
+            <div class="skill-row"><span class="skill-name">Tabby, Tamara & Checkout.com</span><span class="skill-tag">FinTech Integrations</span></div>
+            <div class="skill-row"><span class="skill-name">In-House Event Telemetry</span><span class="skill-tag">SDK Replacement</span></div>
+          </div>
+        </div>
+
+        <div class="skills-category">
+          <h3>🎓 Education & Certifications</h3>
+          <div class="skill-list">
+            <div class="skill-row"><span class="skill-name">BSCS • GCUF University</span><span class="skill-tag">CGPA: 3.66 / 4.00</span></div>
+            <div class="skill-row"><a href="https://www.coursera.org/account/accomplishments/verify/D6FUNY9VLBQ4" target="_blank" style="color: inherit; text-decoration: none;"><span class="skill-name">Meta Certified Compose UI ↗</span></a><span class="skill-tag">Meta Verified</span></div>
+            <div class="skill-row"><a href="https://www.coursera.org/account/accomplishments/verify/T41SXZ27TSF0" target="_blank" style="color: inherit; text-decoration: none;"><span class="skill-name">Meta Certified Advanced Kotlin ↗</span></a><span class="skill-tag">Meta Verified</span></div>
+            <div class="skill-row"><span class="skill-name">Languages</span><span class="skill-tag">English • Urdu • Arabic</span></div>
+            <div class="skill-row"><span class="skill-name">Transferable Iqama</span><span class="skill-tag">Immediate Joiner</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================= -->
+  <!-- FOOTER & CONTACT                                                  -->
+  <!-- ================================================================= -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h2>Let's build something scalable.</h2>
+          <p>
+            Whether you are looking for a Mobile Engineering Lead to architect your cross-platform apps, harden your native security, or establish high-velocity AI-assisted engineering practices, let's talk.
+          </p>
+        </div>
+        <div class="footer-contact-details">
+          <a href="mailto:ameerhamzaprofessional@gmail.com" class="contact-link">
+            <span>✉️</span> ameerhamzaprofessional@gmail.com
+          </a>
+          <a href="tel:+966569672614" class="contact-link">
+            <span>📞</span> +966 56 967 2614 (WhatsApp / Direct)
+          </a>
+          <div class="contact-link">
+            <span>📍</span> Riyadh, Saudi Arabia
+          </div>
+          <a href="https://www.linkedin.com/in/ameer-hamza-professional" target="_blank" rel="noopener" class="contact-link">
+            <span>🔗</span> linkedin.com/in/ameer-hamza-professional
+          </a>
+          <a href="https://github.com/AmeerHamzaPro/" target="_blank" rel="noopener" class="contact-link">
+            <span>🐙</span> github.com/AmeerHamzaPro
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2027 Ameer Hamza. All rights reserved.</div>
+        <div>Lead Mobile Engineer & Solutions Architect</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
