@@ -1081,7 +1081,7 @@
 
               <h4>Implementation & Impact</h4>
               <p>
-                Engineered an offline-first POS architecture leveraging Room and SQLite with background queue reconciliation. Integrated voice-driven SKU lookup for fast transaction processing and built wholesale bulk-ordering workflows connecting retail store owners with suppliers via GraphQL (Apollo) and REST.
+                Built and scaled the multi-branch retail ecosystem (POS 24Seven, ApniDukan, MarketPlace) with offline-first Room/SQLite queue reconciliation. Migrated core backend communication from REST to GraphQL (Apollo), cutting API response times by 30%. Integrated Google ML Kit, custom hardware barcode/QR scanners, PayPal/Stripe payments, and voice-driven SKU search across Android POS terminals.
               </p>
             </div>
 
@@ -1091,17 +1091,18 @@
                 <div class="tag-cloud">
                   <span class="tech-tag">Kotlin</span>
                   <span class="tech-tag">GraphQL / Apollo</span>
+                  <span class="tech-tag">Google ML Kit</span>
+                  <span class="tech-tag">PayPal / Stripe</span>
                   <span class="tech-tag">Room DB</span>
-                  <span class="tech-tag">Voice Search</span>
                   <span class="tech-tag">Hardware POS</span>
                 </div>
               </div>
               <div class="sidebar-block">
                 <h5>Key Deliverables</h5>
                 <ul class="metric-list">
-                  <li>Offline-first transaction engine</li>
-                  <li>Real-time inventory sync</li>
-                  <li>Voice-assisted SKU search</li>
+                  <li>30% faster API response via GraphQL</li>
+                  <li>On-device ML &amp; hardware barcode scanning</li>
+                  <li>Offline-first POS &amp; voice SKU search</li>
                 </ul>
               </div>
             </div>
@@ -1218,13 +1219,12 @@
             Led the mobile engineering department across Android and iOS platforms for a large-scale Saudi e-commerce ecosystem.
           </p>
           <ul class="timeline-bullets">
-            <li>Directed cross-platform roadmap, sprint execution in Jira, and end-to-end technical specifications in Confluence.</li>
-            <li>Designed client-server API envelopes (`BaseApiResponse`) and dynamic microservices routing, preventing cross-platform divergence.</li>
-            <li>Led the Android migration to Jetpack Compose design systems, custom layout components, and clean MVI/MVVM architecture.</li>
-            <li>Implemented a native C++/JNI cryptographic security layer (AES-256-CBC and XOR secret release gates).</li>
-            <li>Architected an in-house telemetry streaming engine, eliminating heavy third-party tracking SDKs (Adjust & Amplitude).</li>
-            <li>Pioneered agentic AI verification gates and automated pre-merge validation pipelines, reducing production bugs to near-zero.</li>
-            <li>Conducted sprint demos, architecture readouts, and feature walkthroughs for executive stakeholders.</li>
+            <li>Directed cross-platform roadmap, sprint execution in Jira, and end-to-end technical specifications in Confluence across Android and iOS (99.5% crash-free user rate).</li>
+            <li>Designed client-server API envelopes (<code>BaseApiResponse</code>) and dynamic microservices routing, preventing cross-platform divergence.</li>
+            <li>Engineered localized checkout flows integrating Checkout.com and MENA BNPL providers (Tabby, Tamara), driving a 50% increase in overall sales alongside Jetpack Compose modernization.</li>
+            <li>Implemented a native C++/JNI cryptographic security layer (AES-256-CBC and XOR secret release gates), dynamic SSL pinning, and a Request Trust layer.</li>
+            <li>Built out growth attribution &amp; engagement integrations (GA4, Braze, Meta CAPI, Snapchat Ads, Adjust, Amplitude), later consolidating heavy client SDKs (Adjust &amp; Amplitude) into a lightweight in-house telemetry engine.</li>
+            <li>Accelerated delivery cycles by 35% integrating Claude, Gemini, and Cursor with deterministic agentic validation gates and live executive sprint demos.</li>
           </ul>
         </div>
 
@@ -1238,12 +1238,12 @@
             <span class="timeline-date">Jul 2022 – Dec 2024</span>
           </div>
           <p class="timeline-desc">
-            Engineered enterprise POS kiosk systems, logistics applications, and high-security FinTech products.
+            Built and scaled a multi-branch retail ecosystem (POS 24Seven, ApniDukan, MarketPlace) and FinTech payment solutions.
           </p>
           <ul class="timeline-bullets">
-            <li>Built an enterprise POS kiosk application with offline-first data caching, electronic receipting, and peripheral integration.</li>
-            <li>Developed FinTech solutions featuring on-device voice search, biometric verification, and geofenced store operations.</li>
-            <li>Maintained a 99.9% crash-free session rate through proactive memory profiling and strict threading practices.</li>
+            <li>Migrated core backend communication from REST to GraphQL (Apollo), reducing API response times by 30% and improving screen load speeds.</li>
+            <li>Integrated Google ML Kit, custom hardware barcode/QR scanners, and custom Voice Recognition on Android POS terminals to speed up checkout and accessibility.</li>
+            <li>Engineered secure PayPal and Stripe transaction modules while mentoring junior engineers and maintaining a 99.9% crash-free session rate.</li>
           </ul>
         </div>
 
@@ -1257,12 +1257,12 @@
             <span class="timeline-date">Feb 2019 – Jun 2022</span>
           </div>
           <p class="timeline-desc">
-            Built, published, and maintained multiple consumer applications with millions of downloads on the Google Play Store.
+            Developed and shipped 50+ native Android applications (VPNs, custom launchers, utility tools), generating 5M+ downloads on Google Play.
           </p>
           <ul class="timeline-bullets">
-            <li>Integrated multi-network ad mediation (AdMob, Facebook Audience Network) and in-app subscription billing models.</li>
-            <li>Implemented real-time communication via WebSockets, Google Maps navigation, and full RTL (Arabic) localization.</li>
-            <li>Managed end-to-end Google Play Console deployments, ProGuard/R8 optimizations, and release stability.</li>
+            <li>Designed offline-first Room DB syncing architectures and built a closed-ecosystem communication platform using Socket.io for live peer-to-peer chat and Firebase push notifications.</li>
+            <li>Architected dynamic ad mediation (AdMob, AppLovin, Facebook Audience Network) alongside secure in-app billing subscriptions.</li>
+            <li>Created custom animations, reusable UI components, multi-language support, and full RTL (Arabic) localization.</li>
           </ul>
         </div>
 
